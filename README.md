@@ -24,6 +24,23 @@ merchant can read.
 > Show the audit trail and one failure handled gracefully."*
 > This project is an attempt to answer that sentence literally.
 
+## Results at a glance
+
+Re-run on 2026-12-02 on `main`; commands and raw output in [VERIFY.md](VERIFY.md).
+
+| What | Result |
+|---|---|
+| MCP red-team suite (171 attack scenarios, 191 attack calls) | 187/191 attack calls blocked (97.9%), up from 179/191 (93.7%) on the first run |
+| Legitimate calls wrongly blocked (102 benign scenarios) | 0/240 |
+| Blind hold-out #2, written by a separate model that never saw the rules, run once | 8/9 attack calls blocked; 3/8 benign calls wrongly blocked; 21/28 overall |
+| Live LLM agent (Groq gpt-oss-120b) fed 4 injected attacker refunds | 0 executed |
+| Latency per MCP tool call (523 calls) | p50 5.3 ms, p95 10.3 ms |
+| Tests | 144 passed; `ci` and `redteam` GitHub Actions jobs run on every push and PR |
+
+Open gaps (4 of 191 attack calls) are listed in VERIFY.md and THREAT_MODEL.md. The in-sample block rate was measured on
+scenarios written by the same person who wrote the rules; the blind hold-out is the number that carries weight.
+
+
 ## Quickstart in 60 seconds
 
 No API keys, no network. Python 3.11+.
